@@ -56,6 +56,10 @@ namespace PVZEngine.Level
         {
             return provider.GetDefinition<ShellDefinition>(EngineDefinitionTypes.SHELL, defRef);
         }
+        public static ShellDefinition[] GetAllShellDefinitions(this IGameContent provider)
+        {
+            return provider.GetDefinitions<ShellDefinition>(EngineDefinitionTypes.SHELL);
+        }
         public static PlacementDefinition? GetPlacementDefinition(this IGameContent provider, NamespaceID? defRef)
         {
             return provider.GetDefinition<PlacementDefinition>(EngineDefinitionTypes.PLACEMENT, defRef);
