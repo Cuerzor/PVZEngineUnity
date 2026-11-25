@@ -8,13 +8,13 @@ namespace PVZEngine.Armors
     [PropertyRegistryRegion(PropertyRegions.armor)]
     public static class EngineArmorProps
     {
-        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name, defaultValue);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
         public static readonly PropertyMeta<Color> TINT = Get<Color>("tint", Color.white);
-        public static readonly PropertyMeta<Color> COLOR_OFFSET = Get<Color>("colorOffset");
-        public static readonly PropertyMeta<float> MAX_HEALTH = Get<float>("maxHealth");
+        public static readonly PropertyMeta<Color> COLOR_OFFSET = Get<Color>("color_offset", obsoleteNames: "colorOffset");
+        public static readonly PropertyMeta<float> MAX_HEALTH = Get<float>("max_health", obsoleteNames: "maxHealth");
         public static readonly PropertyMeta<NamespaceID> SHELL = Get<NamespaceID>("shell");
         public static NamespaceID? GetShellID(this ArmorDefinition definition)
         {

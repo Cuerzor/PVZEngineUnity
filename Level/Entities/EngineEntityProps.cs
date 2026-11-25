@@ -8,13 +8,13 @@ namespace PVZEngine.Entities
     [PropertyRegistryRegion(PropertyRegions.entity)]
     public static class EngineEntityProps
     {
-        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name, defaultValue);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
 
         #region 默认朝左
-        public static readonly PropertyMeta<bool> FACE_LEFT_AT_DEFAULT = Get<bool>("faceLeftAtDefault");
+        public static readonly PropertyMeta<bool> FACE_LEFT_AT_DEFAULT = Get<bool>("face_left_at_default", obsoleteNames: "faceLeftAtDefault");
         public static bool FaceLeftAtDefault(this Entity entity)
         {
             return entity.GetProperty<bool>(FACE_LEFT_AT_DEFAULT);
@@ -48,7 +48,7 @@ namespace PVZEngine.Entities
 
         #region 水平翻转
 
-        public static readonly PropertyMeta<bool> FLIP_X = Get<bool>("flipX");
+        public static readonly PropertyMeta<bool> FLIP_X = Get<bool>("flip_x", obsoleteNames: "flipX");
         public static bool IsFlipX(this Entity entity)
         {
             return entity.GetProperty<bool>(FLIP_X);
@@ -108,7 +108,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 显示缩放
-        public static readonly PropertyMeta<Vector3> DISPLAY_SCALE = Get<Vector3>("displayScale");
+        public static readonly PropertyMeta<Vector3> DISPLAY_SCALE = Get<Vector3>("display_scale", obsoleteNames: "displayScale");
         public static Vector3 GetFinalDisplayScale(this Entity entity)
         {
             var scale = entity.GetDisplayScale();
@@ -127,7 +127,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 移速阻尼
-        public static readonly PropertyMeta<Vector3> VELOCITY_DAMPEN = Get<Vector3>("velocityDampen");
+        public static readonly PropertyMeta<Vector3> VELOCITY_DAMPEN = Get<Vector3>("velocity_dampen", obsoleteNames: "velocityDampen");
         public static Vector3 GetVelocityDampen(this Entity entity)
         {
             return entity.GetProperty<Vector3>(VELOCITY_DAMPEN);
@@ -163,7 +163,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 颜色偏移
-        public static readonly PropertyMeta<Color> COLOR_OFFSET = Get<Color>("colorOffset");
+        public static readonly PropertyMeta<Color> COLOR_OFFSET = Get<Color>("color_offset", obsoleteNames: "colorOffset");
         public static Color GetColorOffset(this Entity entity, bool ignoreBuffs = false)
         {
             return entity.GetProperty<Color>(COLOR_OFFSET, ignoreBuffs: ignoreBuffs);
@@ -211,7 +211,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 地面高度偏移
-        public static readonly PropertyMeta<float> GROUND_LIMIT_OFFSET = Get<float>("groundLimitOffset");
+        public static readonly PropertyMeta<float> GROUND_LIMIT_OFFSET = Get<float>("ground_limit_offset", obsoleteNames: "groundLimitOffset");
         public static float GetGroundLimitOffset(this Entity entity)
         {
             return entity.GetProperty<float>(EngineEntityProps.GROUND_LIMIT_OFFSET);
@@ -231,7 +231,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 碰撞盒中心点
-        public static readonly PropertyMeta<Vector3> BOUNDS_PIVOT = Get<Vector3>("boundsPivot");
+        public static readonly PropertyMeta<Vector3> BOUNDS_PIVOT = Get<Vector3>("bounds_pivot", obsoleteNames: "boundsPivot");
         public static Vector3 GetBoundsPivot(this EntityDefinition entity)
         {
             return entity.GetProperty<Vector3>(BOUNDS_PIVOT);
@@ -264,7 +264,7 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 最大血量
-        public static readonly PropertyMeta<float> MAX_HEALTH = Get<float>("maxHealth");
+        public static readonly PropertyMeta<float> MAX_HEALTH = Get<float>("max_health", obsoleteNames: "maxHealth");
         public static float GetMaxHealth(this Entity entity, bool ignoreBuffs = false)
         {
             return entity.GetProperty<float>(MAX_HEALTH, ignoreBuffs: ignoreBuffs);
@@ -300,12 +300,12 @@ namespace PVZEngine.Entities
         #endregion
 
         #region 模型ID
-        public static readonly PropertyMeta<NamespaceID> MODEL_ID = Get<NamespaceID>("modelId");
+        public static readonly PropertyMeta<NamespaceID> MODEL_ID = Get<NamespaceID>("model_id", obsoleteNames: "modelId");
         #endregion
 
         #region 碰撞检测
 
-        public static readonly PropertyMeta<int> COLLISION_DETECTION = Get<int>("collisionDetection");
+        public static readonly PropertyMeta<int> COLLISION_DETECTION = Get<int>("collision_detection", obsoleteNames: "collisionDetection");
         public static int GetCollisionDetection(this Entity entity)
         {
             return entity.GetProperty<int>(COLLISION_DETECTION);

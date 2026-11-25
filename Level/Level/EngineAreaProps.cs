@@ -7,20 +7,20 @@ namespace PVZEngine.Level
     [PropertyRegistryRegion(PropertyRegions.level)]
     public static class EngineAreaProps
     {
-        private static PropertyMeta<T> Get<T>(string name)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
-        public static readonly PropertyMeta<float> GRID_WIDTH = Get<float>("GridWidth");
-        public static readonly PropertyMeta<float> GRID_HEIGHT = Get<float>("GridHeight");
-        public static readonly PropertyMeta<float> GRID_LEFT_X = Get<float>("GridLeftX");
-        public static readonly PropertyMeta<float> GRID_BOTTOM_Z = Get<float>("GridBottomZ");
-        public static readonly PropertyMeta<float> ENEMY_SPAWN_X = Get<float>("enemySpawnX");
-        public static readonly PropertyMeta<float> ENTITY_LANE_Z_OFFSET = Get<float>("EntityLawnZOffset");
-        public static readonly PropertyMeta<int> MAX_LANE_COUNT = Get<int>("MaxLaneCount");
-        public static readonly PropertyMeta<int> MAX_COLUMN_COUNT = Get<int>("MaxColumnCount");
-        public static readonly PropertyMeta<NamespaceID> CART_REFERENCE = Get<NamespaceID>("cartReference");
-        public static readonly PropertyMeta<NamespaceID[]> AREA_TAGS = Get<NamespaceID[]>("areaTags");
+        public static readonly PropertyMeta<float> GRID_WIDTH = Get<float>("grid_width", obsoleteNames: "GridWidth");
+        public static readonly PropertyMeta<float> GRID_HEIGHT = Get<float>("grid_height", obsoleteNames: "GridHeight");
+        public static readonly PropertyMeta<float> GRID_LEFT_X = Get<float>("grid_left_x", obsoleteNames: "GridLeftX");
+        public static readonly PropertyMeta<float> GRID_BOTTOM_Z = Get<float>("grid_bottom_z", obsoleteNames: "GridBottomZ");
+        public static readonly PropertyMeta<float> ENEMY_SPAWN_X = Get<float>("enemy_spawn_x", obsoleteNames: "enemySpawnX");
+        public static readonly PropertyMeta<float> ENTITY_LANE_Z_OFFSET = Get<float>("entity_lawn_z_offset", obsoleteNames: "EntityLawnZOffset");
+        public static readonly PropertyMeta<int> MAX_LANE_COUNT = Get<int>("max_lane_count", obsoleteNames: "MaxLaneCount");
+        public static readonly PropertyMeta<int> MAX_COLUMN_COUNT = Get<int>("max_column_count", obsoleteNames: "MaxColumnCount");
+        public static readonly PropertyMeta<NamespaceID> CART_REFERENCE = Get<NamespaceID>("cart_reference", obsoleteNames: "cartReference");
+        public static readonly PropertyMeta<NamespaceID[]> AREA_TAGS = Get<NamespaceID[]>("area_tags", obsoleteNames: "areaTags");
         public static NamespaceID[]? GetAreaTags(this AreaDefinition definition)
         {
             return definition.GetProperty<NamespaceID[]>(AREA_TAGS);

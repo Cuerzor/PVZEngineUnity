@@ -7,30 +7,30 @@ namespace PVZEngine.Level
     [PropertyRegistryRegion(PropertyRegions.level)]
     public static class EngineStageProps
     {
-        private static PropertyMeta<T> Get<T>(string name)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
 
-        public static readonly PropertyMeta<int> TOTAL_FLAGS = Get<int>("totalFlags");
+        public static readonly PropertyMeta<int> TOTAL_FLAGS = Get<int>("total_flags", obsoleteNames: "totalFlags");
         public static int GetTotalFlags(this LevelEngine level)
         {
             return level.GetProperty<int>(TOTAL_FLAGS);
         }
 
-        public static readonly PropertyMeta<int> WAVES_PER_FLAG = Get<int>("wavesPerFlag");
+        public static readonly PropertyMeta<int> WAVES_PER_FLAG = Get<int>("waves_per_flag", obsoleteNames: "wavesPerFlag");
         public static int GetWavesPerFlag(this LevelEngine level)
         {
             return level.GetProperty<int>(WAVES_PER_FLAG);
         }
 
-        public static readonly PropertyMeta<float> FIRST_WAVE_TIME = Get<float>("firstWaveTime");
+        public static readonly PropertyMeta<float> FIRST_WAVE_TIME = Get<float>("first_wave_time", obsoleteNames: "firstWaveTime");
         public static float GetFirstWaveTime(this LevelEngine level)
         {
             return level.GetProperty<float>(FIRST_WAVE_TIME);
         }
 
-        public static readonly PropertyMeta<float> CONTINUED_FIRST_WAVE_TIME = Get<float>("continuedFirstWaveTime");
+        public static readonly PropertyMeta<float> CONTINUED_FIRST_WAVE_TIME = Get<float>("continued_first_wave_time", obsoleteNames: "continuedFirstWaveTime");
         public static float GetContinutedFirstWaveTime(this LevelEngine level)
         {
             return level.GetProperty<float>(CONTINUED_FIRST_WAVE_TIME);

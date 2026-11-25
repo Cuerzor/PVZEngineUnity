@@ -8,17 +8,17 @@ namespace PVZEngine.SeedPacks
     [PropertyRegistryRegion(PropertyRegions.seed)]
     public static class EngineSeedProps
     {
-        private static PropertyMeta<T> Get<T>(string name)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
-        public static readonly PropertyMeta<NamespaceID> RECHARGE_ID = Get<NamespaceID>("rechargeId");
+        public static readonly PropertyMeta<NamespaceID> RECHARGE_ID = Get<NamespaceID>("recharge_id", obsoleteNames: "rechargeId");
         public static readonly PropertyMeta<float> COST = Get<float>("cost");
 
-        public static readonly PropertyMeta<float> RECHARGE_SPEED = Get<float>("rechargeSpeed");
+        public static readonly PropertyMeta<float> RECHARGE_SPEED = Get<float>("recharge_speed", obsoleteNames: "rechargeSpeed");
         public static readonly PropertyMeta<float> RECHARGE = Get<float>("recharge");
-        public static readonly PropertyMeta<bool> IS_START_RECHARGE = Get<bool>("isStartRecharge");
-        public static readonly PropertyMeta<NamespaceID> DISABLE_ID = Get<NamespaceID>("disableID");
+        public static readonly PropertyMeta<bool> IS_START_RECHARGE = Get<bool>("is_start_recharge", obsoleteNames: "isStartRecharge");
+        public static readonly PropertyMeta<NamespaceID> DISABLE_ID = Get<NamespaceID>("disable_id", obsoleteNames: "disableID");
         public static float GetRechargeSpeed(this SeedPack seed)
         {
             return seed.GetProperty<float>(RECHARGE_SPEED);
@@ -85,7 +85,7 @@ namespace PVZEngine.SeedPacks
             return seed.IsStartRecharge() ? seed.GetStartMaxRecharge() : seed.GetUsedMaxRecharge();
         }
         #region 传送带
-        public static readonly PropertyMeta<NamespaceID> DRAWN_CONVEYOR_SEED = Get<NamespaceID>("drawnConveyorSeed");
+        public static readonly PropertyMeta<NamespaceID> DRAWN_CONVEYOR_SEED = Get<NamespaceID>("drawn_conveyor_seed", obsoleteNames: "drawnConveyorSeed");
         public static NamespaceID? GetDrawnConveyorSeed(this SeedPack seed)
         {
             return seed.GetProperty<NamespaceID>(DRAWN_CONVEYOR_SEED);

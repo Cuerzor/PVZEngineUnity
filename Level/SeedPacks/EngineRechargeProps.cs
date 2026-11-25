@@ -7,12 +7,12 @@ namespace PVZEngine.SeedPacks
     [PropertyRegistryRegion(PropertyRegions.recharge)]
     public static class EngineRechargeProps
     {
-        public static readonly PropertyMeta<int> START_MAX_RECHARGE = new PropertyMeta<int>("startMaxRecharge");
+        public static readonly PropertyMeta<int> START_MAX_RECHARGE = new PropertyMeta<int>("start_max_recharge", obsoleteNames: "startMaxRecharge");
         public static int GetStartMaxRecharge(this RechargeDefinition def)
         {
             return def.GetProperty<int>(START_MAX_RECHARGE);
         }
-        public static readonly PropertyMeta<int> MAX_RECHARGE = new PropertyMeta<int>("maxRecharge");
+        public static readonly PropertyMeta<int> MAX_RECHARGE = new PropertyMeta<int>("max_recharge", obsoleteNames: "maxRecharge");
         public static int GetMaxRecharge(this RechargeDefinition def)
         {
             return def.GetProperty<int>(MAX_RECHARGE);

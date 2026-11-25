@@ -7,11 +7,11 @@ namespace PVZEngine.Level
     [PropertyRegistryRegion(PropertyRegions.level)]
     public static class EngineLevelProps
     {
-        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default)
+        private static PropertyMeta<T> Get<T>(string name, T? defaultValue = default, params string[] obsoleteNames)
         {
-            return new PropertyMeta<T>(name, defaultValue);
+            return new PropertyMeta<T>(name, defaultValue, obsoleteNames);
         }
-        public static readonly PropertyMeta<float> START_ENERGY = Get<float>("startEnergy");
+        public static readonly PropertyMeta<float> START_ENERGY = Get<float>("start_energy", obsoleteNames: "startEnergy");
         public static float GetStartEnergy(this LevelEngine level) => level.GetProperty<float>(START_ENERGY);
         public static void SetStartEnergy(this LevelEngine level, float value) => level.SetProperty(START_ENERGY, value);
         public static void SetStartEnergy(this StageDefinition stage, float value) => stage.SetProperty(START_ENERGY, value);
@@ -19,7 +19,7 @@ namespace PVZEngine.Level
         public static float GetMaxEnergy(this LevelEngine level) => level.GetProperty<float>(MAX_ENERGY);
         public static void SetMaxEnergy(this LevelEngine level, float value) => level.SetProperty(MAX_ENERGY, value);
 
-        public static readonly PropertyMeta<float> RECHARGE_SPEED = Get<float>("rechargeSpeed");
+        public static readonly PropertyMeta<float> RECHARGE_SPEED = Get<float>("recharge_speed", obsoleteNames: "rechargeSpeed");
         public static float GetRechargeSpeed(this LevelEngine level) => level.GetProperty<float>(RECHARGE_SPEED);
         public static void SetRechargeSpeed(this LevelEngine level, float value) => level.SetProperty(RECHARGE_SPEED, value);
         public static void SetRechargeSpeed(this StageDefinition stage, float value) => stage.SetProperty(RECHARGE_SPEED, value);
@@ -30,7 +30,7 @@ namespace PVZEngine.Level
         public static void SetNoRecharge(this StageDefinition stage, bool value) => stage.SetProperty(NO_RECHARGE, value);
 
         #region ´«ËÍ´ø¿¨³Ø
-        public static readonly PropertyMeta<IConveyorPoolEntry[]> CONVEYOR_POOL = Get<IConveyorPoolEntry[]>("conveyorPool");
+        public static readonly PropertyMeta<IConveyorPoolEntry[]> CONVEYOR_POOL = Get<IConveyorPoolEntry[]>("conveyor_pool", obsoleteNames: "conveyorPool");
         public static IConveyorPoolEntry[]? GetConveyorPool(this LevelEngine game) => game.GetProperty<IConveyorPoolEntry[]>(CONVEYOR_POOL);
         #endregion
 
