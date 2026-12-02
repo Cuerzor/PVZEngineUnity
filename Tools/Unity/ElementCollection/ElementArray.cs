@@ -123,6 +123,6 @@ namespace PVZEngine.Tools.Unity
         [SerializeField]
         private GameObject _template = null!;
         [SerializeField]
-        private GameObject?[] itemArray = null!;
+        private GameObject?[] itemArray = Array.Empty<GameObject>();
     }
 }
